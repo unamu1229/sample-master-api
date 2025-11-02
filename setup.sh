@@ -22,7 +22,7 @@ fi
 echo "✓ Goが検出されました: $(go version)"
 
 echo "依存パッケージをダウンロード中..."
-go mod download
+go mod tidy
 
 echo "Airをインストール中..."
 go install github.com/cosmtrek/air@latest

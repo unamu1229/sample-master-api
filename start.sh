@@ -13,7 +13,12 @@ echo ""
 # バックエンドを起動 (バックグラウンド)
 echo "🚀 バックエンドを起動中..."
 cd backend
-air > ../backend.log 2>&1 &
+# Airがインストールされているか確認
+if command -v air &> /dev/null; then
+    air > ../backend.log 2>&1 &
+else
+    go run main.go > ../backend.log 2>&1 &
+fi
 BACKEND_PID=$!
 echo "✓ バックエンドが起動しました (PID: $BACKEND_PID)"
 echo "  ログ: backend.log"

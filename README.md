@@ -25,11 +25,11 @@ master-api-golang/
 ## 技術スタック
 
 ### バックエンド
-- **Go 1.21**
+- **Go 1.18以上**
 - **Gin** - Webフレームワーク
 - **GORM** - ORMライブラリ
 - **SQLite** - データベース
-- **Air** - ホットリロード
+- **Air** - ホットリロード (オプション)
 
 ### フロントエンド
 - **Next.js 14** (App Router)
@@ -40,7 +40,7 @@ master-api-golang/
 ## セットアップ手順
 
 ### 必要な環境
-- Go 1.21以上
+- Go 1.18以上
 - Node.js 18以上
 - npm または yarn
 
@@ -56,17 +56,19 @@ cd /Users/unamu/Desktop/git/sample/master-api-golang
 cd backend
 
 # 依存パッケージのインストール
-go mod download
+go mod tidy
 
 # Airのインストール (ホットリロード用)
 go install github.com/cosmtrek/air@latest
 
-# サーバーの起動 (開発モード)
+# サーバーの起動 (開発モード - Airがインストールされている場合)
 air
 
 # または通常起動
 go run main.go
 ```
+
+**注意**: 初回は `go mod tidy` を実行して依存関係を解決してください。Airが見つからない場合は `go run main.go` で起動できます。
 
 サーバーは `http://localhost:8080` で起動します。
 
