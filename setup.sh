@@ -24,12 +24,30 @@ echo "✓ Goが検出されました: $(go version)"
 echo "依存パッケージをダウンロード中..."
 go mod tidy
 
-echo "✅ バックエンドのセットアップが完了しました"
+echo "✅ バックエンド (Golang) のセットアップが完了しました"
+echo ""
+
+# バックエンド (NestJS) のセットアップ
+echo "📦 バックエンド (NestJS) のセットアップを開始..."
+cd ../backend-nestjs
+
+if ! command -v node &> /dev/null; then
+    echo "❌ Node.jsがインストールされていません。Node.js 18以上をインストールしてください。"
+    cd ..
+else
+    echo "✓ Node.jsが検出されました: $(node --version)"
+    
+    echo "依存パッケージをインストール中..."
+    npm install
+    
+    echo "✅ バックエンド (NestJS) のセットアップが完了しました"
+    cd ..
+fi
 echo ""
 
 # フロントエンドのセットアップ
 echo "📦 フロントエンドのセットアップを開始..."
-cd ../frontend
+cd frontend
 
 if ! command -v node &> /dev/null; then
     echo "❌ Node.jsがインストールされていません。Node.js 18以上をインストールしてください。"
@@ -58,9 +76,15 @@ echo "【バックエンド (Golang)】"
 echo "  cd backend-go && go run main.go"
 echo "  → http://localhost:8080 で起動"
 echo ""
+echo "【バックエンド (NestJS)】"
+echo "  cd backend-nestjs && npm run start:dev"
+echo "  → http://localhost:8080 で起動"
+echo ""
 echo "【フロントエンド】"
 echo "  cd frontend && npm run dev"
 echo "  → http://localhost:3000 で起動"
 echo ""
-echo "または、./start.sh go で両方を同時に起動できます"
+echo "または、起動スクリプトを使用:"
+echo "  ./start.sh go      # Golangバックエンド"
+echo "  ./start.sh nestjs  # NestJSバックエンド"
 echo ""

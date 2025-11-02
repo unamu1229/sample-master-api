@@ -21,13 +21,14 @@ master-api-golang/
 
 ## バックエンド実装比較
 
-| 項目 | Golang (Gin) | NestJS (準備中) |
-|------|--------------|-----------------|
+| 項目 | Golang (Gin) | NestJS |
+|------|--------------|--------|
 | 言語 | Go 1.18+ | TypeScript 5.0+ |
 | フレームワーク | Gin | NestJS |
 | ORM | GORM | TypeORM |
 | DB | SQLite | SQLite |
 | 特徴 | 高速・軽量 | エンタープライズ向け |
+| ステータス | ✅ 完成 | ✅ 完成 |
 
 ## 技術スタック
 
@@ -43,11 +44,12 @@ master-api-golang/
 - **GORM** - ORMライブラリ
 - **SQLite** - データベース
 
-### バックエンド - NestJS (準備中)
+### バックエンド - NestJS
 - **Node.js 18+**
-- **NestJS** - Progressive Node.js フレームワーク
+- **NestJS 10** - Progressive Node.js フレームワーク
 - **TypeORM** - ORMライブラリ
 - **SQLite** - データベース
+- **class-validator** - バリデーション
 
 ## クイックスタート
 
@@ -77,7 +79,7 @@ cd backend-go && go run main.go
 cd frontend && npm run dev
 ```
 
-**NestJS バックエンドで起動（準備中）:**
+**NestJS バックエンドで起動:**
 ```bash
 # 起動スクリプトを使用
 ./start.sh nestjs
@@ -94,7 +96,7 @@ cd frontend && npm run dev
 
 - **管理画面**: http://localhost:3000
 - **API (Golang)**: http://localhost:8080
-- **API (NestJS)**: http://localhost:3000/api (準備中)
+- **API (NestJS)**: http://localhost:8080 (同じポート)
 
 ## API エンドポイント
 
