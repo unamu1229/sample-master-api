@@ -14,7 +14,13 @@
 - 🔧 NestJS + TypeORM + SQLite
 - 🏢 エンタープライズ向け
 
-### 3️⃣ フロントエンド - Next.js
+### 3️⃣ バックエンド - Laravel (Eloquent)
+- ✅ 完全実装
+- 📁 `backend-laravel/`
+- 🔧 Laravel + Eloquent + SQLite
+- 🎨 エレガント・高速開発
+
+### 4️⃣ フロントエンド - Next.js
 - ✅ 完全実装
 - 📁 `frontend/`
 - 🔧 Next.js 14 + TypeScript + Tailwind CSS
@@ -22,14 +28,15 @@
 
 ## 📊 実装比較
 
-| 特徴 | Golang | NestJS |
-|-----|--------|--------|
-| 起動時間 | 超高速 | やや遅い |
-| メモリ | 小 (10-20MB) | 大 (50-100MB) |
-| コード行数 | 少ない | 多い（構造化） |
-| 学習曲線 | 緩やか | 急 |
-| 型安全性 | ⭐⭐⭐⭐⭐ | ⭐⭐⭐⭐⭐ |
-| デプロイ | 単一バイナリ | Node.js必要 |
+| 特徴 | Golang | NestJS | Laravel |
+|-----|--------|--------|---------|
+| 起動時間 | 超高速 | やや遅い | やや遅い |
+| メモリ | 小 (10-20MB) | 大 (50-100MB) | 大 (50-150MB) |
+| コード行数 | 少ない | 多い（構造化） | 最少 |
+| 学習曲線 | 緩やか | 急 | 緩やか |
+| 型安全性 | ⭐⭐⭐⭐⭐ | ⭐⭐⭐⭐⭐ | ⭐⭐⭐ |
+| デプロイ | 単一バイナリ | Node.js必要 | PHP-FPM必要 |
+| 開発速度 | 中 | 中 | 最速 |
 
 ## 🎯 使い方
 
@@ -48,6 +55,11 @@
 **NestJS バックエンドで起動:**
 ```bash
 ./start.sh nestjs
+```
+
+**Laravel バックエンドで起動:**
+```bash
+./start.sh laravel
 ```
 
 ### アクセス
@@ -79,6 +91,11 @@ Go 1.18+ → Gin → GORM → SQLite
 TypeScript → NestJS → TypeORM → SQLite
 ```
 
+### Laravel
+```
+PHP 8.1+ → Laravel → Eloquent → SQLite
+```
+
 ### フロントエンド
 ```
 Next.js 14 → TypeScript → OpenAPI Generator → API
@@ -90,6 +107,7 @@ Next.js 14 → TypeScript → OpenAPI Generator → API
 master-api-golang/
 ├── backend-go/          # Golang実装
 ├── backend-nestjs/      # NestJS実装
+├── backend-laravel/     # Laravel実装
 ├── frontend/            # 共通フロントエンド
 ├── openapi/             # API仕様書
 ├── docs/                # ドキュメント

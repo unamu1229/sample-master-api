@@ -8,7 +8,8 @@
 ```
 master-api-golang/
 ├── backend-go/          # Golang (Gin + GORM) 実装
-├── backend-nestjs/      # NestJS (TypeScript) 実装 (準備中)
+├── backend-nestjs/      # NestJS (TypeScript) 実装
+├── backend-laravel/     # Laravel (PHP) 実装
 ├── frontend/            # Next.js 管理画面 (共通)
 ├── openapi/             # OpenAPI 3.0 仕様書 (共通)
 ├── docs/                # ドキュメント
@@ -21,14 +22,14 @@ master-api-golang/
 
 ## バックエンド実装比較
 
-| 項目 | Golang (Gin) | NestJS |
-|------|--------------|--------|
-| 言語 | Go 1.18+ | TypeScript 5.0+ |
-| フレームワーク | Gin | NestJS |
-| ORM | GORM | TypeORM |
-| DB | SQLite | SQLite |
-| 特徴 | 高速・軽量 | エンタープライズ向け |
-| ステータス | ✅ 完成 | ✅ 完成 |
+| 項目 | Golang (Gin) | NestJS | Laravel |
+|------|--------------|--------|---------|
+| 言語 | Go 1.18+ | TypeScript 5.0+ | PHP 8.1+ |
+| フレームワーク | Gin | NestJS | Laravel |
+| ORM | GORM | TypeORM | Eloquent |
+| DB | SQLite | SQLite | SQLite |
+| 特徴 | 高速・軽量 | エンタープライズ | エレガント |
+| ステータス | ✅ 完成 | ✅ 完成 | ✅ 完成 |
 
 ## 技術スタック
 
@@ -50,6 +51,13 @@ master-api-golang/
 - **TypeORM** - ORMライブラリ
 - **SQLite** - データベース
 - **class-validator** - バリデーション
+
+### バックエンド - Laravel
+- **PHP 8.1+**
+- **Laravel 10** - PHPフレームワーク
+- **Eloquent ORM** - Laravel標準ORM
+- **SQLite** - データベース
+- **Form Requests** - バリデーション
 
 ## クイックスタート
 
@@ -92,11 +100,23 @@ cd backend-nestjs && npm run start:dev
 cd frontend && npm run dev
 ```
 
+**Laravel バックエンドで起動:**
+```bash
+# 起動スクリプトを使用
+./start.sh laravel
+
+# または手動起動
+# ターミナル1
+cd backend-laravel && php artisan serve --host=0.0.0.0 --port=8080
+
+# ターミナル2
+cd frontend && npm run dev
+```
+
 ### 3. アクセス
 
 - **管理画面**: http://localhost:3000
-- **API (Golang)**: http://localhost:8080
-- **API (NestJS)**: http://localhost:8080 (同じポート)
+- **API (すべて)**: http://localhost:8080
 
 ## API エンドポイント
 

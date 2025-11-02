@@ -36,11 +36,20 @@ elif [ "$BACKEND_TYPE" = "nestjs" ]; then
     BACKEND_PID=$!
     echo "✓ バックエンドが起動しました (PID: $BACKEND_PID)"
     echo "  ログ: backend.log"
-    echo "  URL: http://localhost:3000/api"
+    echo "  URL: http://localhost:8080"
+    echo ""
+elif [ "$BACKEND_TYPE" = "laravel" ]; then
+    echo "🚀 バックエンド (Laravel) を起動中..."
+    cd backend-laravel
+    php artisan serve --host=0.0.0.0 --port=8080 > ../backend.log 2>&1 &
+    BACKEND_PID=$!
+    echo "✓ バックエンドが起動しました (PID: $BACKEND_PID)"
+    echo "  ログ: backend.log"
+    echo "  URL: http://localhost:8080"
     echo ""
 else
     echo "❌ 無効なバックエンドタイプ: $BACKEND_TYPE"
-    echo "使用方法: ./start.sh [go|nestjs]"
+    echo "使用方法: ./start.sh [go|nestjs|laravel]"
     exit 1
 fi
 
