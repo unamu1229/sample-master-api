@@ -1,0 +1,16 @@
+# Logs
+*.log
+
+# Process ID files
+*.pid
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
