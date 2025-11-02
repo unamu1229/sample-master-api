@@ -24,9 +24,6 @@ echo "✓ Goが検出されました: $(go version)"
 echo "依存パッケージをダウンロード中..."
 go mod tidy
 
-echo "Airをインストール中..."
-go install github.com/cosmtrek/air@latest
-
 echo "✅ バックエンドのセットアップが完了しました"
 echo ""
 
@@ -58,10 +55,12 @@ echo ""
 echo "以下のコマンドでアプリケーションを起動してください:"
 echo ""
 echo "【バックエンド】"
-echo "  cd backend && air"
+echo "  cd backend && go run main.go"
 echo "  → http://localhost:8080 で起動"
 echo ""
 echo "【フロントエンド】"
 echo "  cd frontend && npm run dev"
 echo "  → http://localhost:3000 で起動"
+echo ""
+echo "または、./start.sh で両方を同時に起動できます"
 echo ""

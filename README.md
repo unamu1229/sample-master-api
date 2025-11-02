@@ -58,19 +58,20 @@ cd backend
 # 依存パッケージのインストール
 go mod tidy
 
-# Airのインストール (ホットリロード用)
-go install github.com/cosmtrek/air@latest
-
-# サーバーの起動 (開発モード - Airがインストールされている場合)
-air
-
-# または通常起動
+# サーバーの起動
 go run main.go
 ```
 
-**注意**: 初回は `go mod tidy` を実行して依存関係を解決してください。Airが見つからない場合は `go run main.go` で起動できます。
-
 サーバーは `http://localhost:8080` で起動します。
+
+**ホットリロードを使いたい場合（オプション）:**
+```bash
+# Airのインストール
+go install github.com/cosmtrek/air@latest
+
+# Airで起動（ファイル変更時に自動リロード）
+air
+```
 
 ### 3. フロントエンドのセットアップ
 
