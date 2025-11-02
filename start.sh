@@ -5,25 +5,44 @@
 # プロジェクトルートディレクトリに移動
 cd "$(dirname "$0")"
 
+# バックエンドタイプを引数から取得（デフォルトはgo）
+BACKEND_TYPE=${1:-go}
+
 echo "======================================"
 echo "マスタ管理システム 起動"
+echo "バックエンド: $BACKEND_TYPE"
 echo "======================================"
 echo ""
 
 # バックエンドを起動 (バックグラウンド)
-echo "🚀 バックエンドを起動中..."
-cd backend
-# Airがインストールされているか確認
-if command -v air &> /dev/null; then
-    air > ../backend.log 2>&1 &
+if [ "$BACKEND_TYPE" = "go" ]; then
+    echo "🚀 バックエンド (Golang) を起動中..."
+    cd backend-go
+    # Airがインストールされているか確認
+    if command -v air &> /dev/null; then
+        air > ../backend.log 2>&1 &
+    else
+        go run main.go > ../backend.log 2>&1 &
+    fi
+    BACKEND_PID=$!
+    echo "✓ バックエンドが起動しました (PID: $BACKEND_PID)"
+    echo "  ログ: backend.log"
+    echo "  URL: http://localhost:8080"
+    echo ""
+elif [ "$BACKEND_TYPE" = "nestjs" ]; then
+    echo "🚀 バックエンド (NestJS) を起動中..."
+    cd backend-nestjs
+    npm run start:dev > ../backend.log 2>&1 &
+    BACKEND_PID=$!
+    echo "✓ バックエンドが起動しました (PID: $BACKEND_PID)"
+    echo "  ログ: backend.log"
+    echo "  URL: http://localhost:3000/api"
+    echo ""
 else
-    go run main.go > ../backend.log 2>&1 &
+    echo "❌ 無効なバックエンドタイプ: $BACKEND_TYPE"
+    echo "使用方法: ./start.sh [go|nestjs]"
+    exit 1
 fi
-BACKEND_PID=$!
-echo "✓ バックエンドが起動しました (PID: $BACKEND_PID)"
-echo "  ログ: backend.log"
-echo "  URL: http://localhost:8080"
-echo ""
 
 # フロントエンドを起動 (バックグラウンド)
 echo "🚀 フロントエンドを起動中..."

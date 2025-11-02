@@ -10,9 +10,9 @@ echo ""
 # プロジェクトルートディレクトリに移動
 cd "$(dirname "$0")"
 
-# バックエンドのセットアップ
-echo "📦 バックエンドのセットアップを開始..."
-cd backend
+# バックエンド (Golang) のセットアップ
+echo "📦 バックエンド (Golang) のセットアップを開始..."
+cd backend-go
 
 if ! command -v go &> /dev/null; then
     echo "❌ Goがインストールされていません。Go 1.21以上をインストールしてください。"
@@ -54,13 +54,13 @@ echo "======================================"
 echo ""
 echo "以下のコマンドでアプリケーションを起動してください:"
 echo ""
-echo "【バックエンド】"
-echo "  cd backend && go run main.go"
+echo "【バックエンド (Golang)】"
+echo "  cd backend-go && go run main.go"
 echo "  → http://localhost:8080 で起動"
 echo ""
 echo "【フロントエンド】"
 echo "  cd frontend && npm run dev"
 echo "  → http://localhost:3000 で起動"
 echo ""
-echo "または、./start.sh で両方を同時に起動できます"
+echo "または、./start.sh go で両方を同時に起動できます"
 echo ""
